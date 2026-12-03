@@ -17,4 +17,4 @@ actual val repoModule: Module = module {
     single<IosFileRepo>() bind FileRepo::class
 }
 
-actual fun Module.factoryOfAppVersionUseCase(): KoinDefinition<AppVersionUseCase> = factory<AppVersionUseCase>()
+actual fun Module.factoryOfAppVersionUseCase(): KoinDefinition<AppVersionUseCase> = factory()

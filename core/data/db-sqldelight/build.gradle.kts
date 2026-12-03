@@ -1,12 +1,9 @@
-@file:OptIn(
-    ExperimentalWasmDsl::class,
-    org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class,
-)
+@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
-import com.softartdev.notedelight.excludeSqliteJdbcFromNonTestConfigurations
 import com.softartdev.notedelight.configureWasmJsChromeForKarmaTests
 import com.softartdev.notedelight.configureWebSqlite3mcWasmResources
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import com.softartdev.notedelight.excludeSqliteJdbcFromNonTestConfigurations
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
