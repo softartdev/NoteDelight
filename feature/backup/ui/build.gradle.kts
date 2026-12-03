@@ -18,7 +18,11 @@ kotlin {
     }
     android {
         namespace = "com.softartdev.notedelight.feature.backup.ui"
-        compileSdk = libs.versions.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.minSdk.get().toInt()
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.jdk.get()))
@@ -33,6 +37,7 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
+                implementation(libs.compose.ui)
                 implementation(libs.compose.runtime)
                 implementation(project.dependencies.platform(libs.koin.bom))
                 implementation(libs.koin.compose)

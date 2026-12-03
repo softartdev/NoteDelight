@@ -37,9 +37,11 @@ import com.softartdev.notedelight.usecase.settings.ImportDatabaseUseCase
 import com.softartdev.notedelight.usecase.settings.RevealFileListUseCase
 import org.koin.core.definition.KoinDefinition
 import org.koin.core.module.Module
-import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.viewModelOf
+import org.koin.core.module.dsl.viewModel
+import org.koin.core.parameter.ParametersHolder
 import org.koin.dsl.module
+import org.koin.plugin.module.dsl.factory
+import org.koin.plugin.module.dsl.viewModel
 
 val sharedModules: List<Module>
     get() = repoModule + daoModule + preferencesModule + useCaseModule + viewModelModule
@@ -58,39 +60,39 @@ val daoModule: Module = module {
 }
 
 val useCaseModule: Module = module {
-    factoryOf(::ChangePasswordUseCase)
-    factoryOf(::CheckPasswordUseCase)
-    factoryOf(::CheckSqlCipherVersionUseCase)
-    factoryOf(::CreateNoteUseCase)
-    factoryOf(::NoteSortUseCase)
-    factoryOf(::SaveNoteUseCase)
-    factoryOf(::DeleteNoteUseCase)
-    factoryOf(::UpdateTitleUseCase)
-    factoryOf(::RevealFileListUseCase)
-    factoryOf(::ExportDatabaseUseCase)
-    factoryOf(::ImportDatabaseUseCase)
+    factory<ChangePasswordUseCase>()
+    factory<CheckPasswordUseCase>()
+    factory<CheckSqlCipherVersionUseCase>()
+    factory<CreateNoteUseCase>()
+    factory<NoteSortUseCase>()
+    factory<SaveNoteUseCase>()
+    factory<DeleteNoteUseCase>()
+    factory<UpdateTitleUseCase>()
+    factory<RevealFileListUseCase>()
+    factory<ExportDatabaseUseCase>()
+    factory<ImportDatabaseUseCase>()
     factoryOfAppVersionUseCase()
-    factoryOf(::ConsoleUseCase)
+    factory<ConsoleUseCase>()
 }
 
 val viewModelModule: Module = module {
-    viewModelOf(::SplashViewModel)
-    viewModelOf(::SignInViewModel)
-    viewModelOf(::MainViewModel)
-    viewModelOf(::NoteViewModel)
-    viewModelOf(::SaveViewModel)
-    viewModelOf(::DeleteViewModel)
-    viewModelOf(::EditTitleViewModel)
-    viewModelOf(::SettingsCategoriesViewModel)
-    viewModelOf(::SettingsViewModel)
-    viewModelOf(::EnterViewModel)
-    viewModelOf(::ConfirmViewModel)
-    viewModelOf(::ChangeViewModel)
-    viewModelOf(::BiometricEnrollViewModel)
-    viewModelOf(::BiometricDisableViewModel)
-    viewModelOf(::LanguageViewModel)
-    viewModelOf(::FilesViewModel)
-    viewModelOf(::ConsoleViewModel)
+    viewModel<SplashViewModel>()
+    viewModel<SignInViewModel>()
+    viewModel<MainViewModel>()
+    viewModel<NoteViewModel>()
+    viewModel<SaveViewModel>()
+    viewModel<DeleteViewModel>()
+    viewModel { params: ParametersHolder -> EditTitleViewModel(noteId = params.get(), noteDAO = get(), updateTitleUseCase = get(), snackbarInteractor = get(), router = get()) }
+    viewModel<SettingsCategoriesViewModel>()
+    viewModel<SettingsViewModel>()
+    viewModel<EnterViewModel>()
+    viewModel<ConfirmViewModel>()
+    viewModel<ChangeViewModel>()
+    viewModel<BiometricEnrollViewModel>()
+    viewModel<BiometricDisableViewModel>()
+    viewModel<LanguageViewModel>()
+    viewModel<FilesViewModel>()
+    viewModel<ConsoleViewModel>()
 }
 
 expect fun Module.factoryOfAppVersionUseCase(): KoinDefinition<AppVersionUseCase>

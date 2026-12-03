@@ -19,7 +19,11 @@ kotlin {
     }
     android {
         namespace = "com.softartdev.notedelight.ui.test"
-        compileSdk = libs.versions.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.minSdk.get().toInt()
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.jdk.get()))
@@ -66,6 +70,7 @@ kotlin {
             implementation(libs.kotlinx.datetime)
             implementation(libs.androidx.lifecycle.runtime.compose)
             implementation(libs.androidx.lifecycle.runtime.testing)
+            implementation(libs.androidx.navigation.compose)
             implementation(libs.turbine)
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)

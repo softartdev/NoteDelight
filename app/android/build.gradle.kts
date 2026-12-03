@@ -21,7 +21,11 @@ kotlin.compilerOptions.jvmTarget = JvmTarget.fromTarget(libs.versions.jdk.get())
 
 android {
     namespace = "com.softartdev.notedelight"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
     defaultConfig {
         applicationId = "com.softartdev.noteroom"
         minSdk = libs.versions.minSdk.get().toInt()

@@ -5,18 +5,19 @@ import com.softartdev.notedelight.navigation.RouterImpl
 import com.softartdev.notedelight.util.CoroutineDispatchers
 import com.softartdev.notedelight.util.CoroutineDispatchersImpl
 import org.koin.core.module.Module
-import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.bind
 import org.koin.dsl.module
+import org.koin.plugin.module.dsl.single
 
 val uiModules: List<Module>
     get() = listOf(navigationModule, interactorModule, utilModule)
 
 val navigationModule = module {
-    singleOf<Router>(::RouterImpl)
+    single<RouterImpl>() bind Router::class
 }
 
 expect val interactorModule: Module
 
 val utilModule = module {
-    singleOf<CoroutineDispatchers>(::CoroutineDispatchersImpl)
+    single<CoroutineDispatchersImpl>() bind CoroutineDispatchers::class
 }

@@ -11,15 +11,16 @@ import com.softartdev.notedelight.interactor.ShareInteractor
 import com.softartdev.notedelight.interactor.SnackbarInteractor
 import com.softartdev.notedelight.interactor.SnackbarInteractorImpl
 import org.koin.core.module.Module
-import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.bind
 import org.koin.dsl.module
+import org.koin.plugin.module.dsl.factory
+import org.koin.plugin.module.dsl.single
 
 actual val interactorModule: Module = module {
-    singleOf(::AdaptiveInteractor)
-    factoryOf<AutofillInteractor>(::AutofillInteractorImpl)
-    singleOf<SnackbarInteractor>(::SnackbarInteractorImpl)
-    single<ShareInteractor> { JvmShareInteractor(get()) }
-    singleOf(::LocaleInteractor)
-    singleOf<BiometricInteractor>(::JvmBiometricInteractor)
+    single<AdaptiveInteractor>()
+    factory<AutofillInteractorImpl>() bind AutofillInteractor::class
+    single<SnackbarInteractorImpl>() bind SnackbarInteractor::class
+    single<JvmShareInteractor>() bind ShareInteractor::class
+    single<LocaleInteractor>()
+    single<JvmBiometricInteractor>() bind BiometricInteractor::class
 }
