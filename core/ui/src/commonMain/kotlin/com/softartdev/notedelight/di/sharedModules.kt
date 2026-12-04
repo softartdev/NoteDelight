@@ -35,7 +35,6 @@ import com.softartdev.notedelight.usecase.settings.AppVersionUseCase
 import com.softartdev.notedelight.usecase.settings.ExportDatabaseUseCase
 import com.softartdev.notedelight.usecase.settings.ImportDatabaseUseCase
 import com.softartdev.notedelight.usecase.settings.RevealFileListUseCase
-import org.koin.core.definition.KoinDefinition
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.parameter.ParametersHolder
@@ -71,7 +70,7 @@ val useCaseModule: Module = module {
     factory<RevealFileListUseCase>()
     factory<ExportDatabaseUseCase>()
     factory<ImportDatabaseUseCase>()
-    factoryOfAppVersionUseCase()
+    factory<AppVersionUseCase>()
     factory<ConsoleUseCase>()
 }
 
@@ -94,5 +93,3 @@ val viewModelModule: Module = module {
     viewModel<FilesViewModel>()
     viewModel<ConsoleViewModel>()
 }
-
-expect fun Module.factoryOfAppVersionUseCase(): KoinDefinition<AppVersionUseCase>
