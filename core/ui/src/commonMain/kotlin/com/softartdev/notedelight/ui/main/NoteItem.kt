@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -34,48 +35,41 @@ fun NoteItem(
     note: Note,
     onItemClicked: (id: Long) -> Unit,
     selected: Boolean,
-) {
-    ListItem(
-        modifier = Modifier
-            .clickable { onItemClicked(note.id) }
-            .clearAndSetSemantics { contentDescription = note.title },
-        overlineContent = {
-            NoteItemDates(
-                createdText = DateTimeFormatter.format(note.dateCreated),
-                modifiedText = DateTimeFormatter.format(note.dateModified),
-            )
-        },
-        headlineContent = { Text(text = note.title, maxLines = 2) },
-        colors = ListItemDefaults.colors(containerColor = selectedListItemColor(selected)),
-    )
-}
+) = ListItem(
+    modifier = Modifier
+        .clickable { onItemClicked(note.id) }
+        .clearAndSetSemantics { contentDescription = note.title },
+    overlineContent = { NoteItemDates(note) },
+    content = { Text(text = note.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+    colors = ListItemDefaults.colors(containerColor = selectedListItemColor(selected)),
+)
 
 @Composable
-private fun NoteItemDates(createdText: String, modifiedText: String) = Row(
+private fun NoteItemDates(note: Note) = Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(4.dp),
 ) {
-    if (createdText == modifiedText) {
+    if (note.dateCreated == note.dateModified) {
         Icon(
             modifier = Modifier.size(14.dp),
             imageVector = Icons.Default.CalendarToday,
             contentDescription = null,
         )
-        Text(text = createdText, maxLines = 1)
+        Text(text = DateTimeFormatter.format(note.dateCreated), maxLines = 1)
     } else {
         Icon(
             modifier = Modifier.size(14.dp),
             imageVector = Icons.Default.Edit,
             contentDescription = null,
         )
-        Text(text = modifiedText, maxLines = 1)
+        Text(text = DateTimeFormatter.format(note.dateModified), maxLines = 1)
         Spacer(modifier = Modifier.width(8.dp))
         Icon(
             modifier = Modifier.size(14.dp),
             imageVector = Icons.Default.AddCircleOutline,
             contentDescription = null,
         )
-        Text(text = createdText, maxLines = 1)
+        Text(text = DateTimeFormatter.format(note.dateCreated), maxLines = 1)
     }
 }
 

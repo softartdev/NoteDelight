@@ -24,19 +24,17 @@ fun NoteList(
     pagingItems: LazyPagingItems<Note>,
     onItemClicked: (id: Long) -> Unit,
     selectedNoteId: Long?
-) {
-    LazyColumn {
-        items(
-            count = pagingItems.itemCount,
-            key = pagingItems.itemKey(Note::id),
-            contentType = pagingItems.itemContentType { "note" },
-        ) { index ->
-            when (val note: Note? = pagingItems[index]) {
-                null -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                else -> NoteItem(note = note, onItemClicked = onItemClicked, selected = note.id == selectedNoteId)
-            }
-            HorizontalDivider()
+) = LazyColumn {
+    items(
+        count = pagingItems.itemCount,
+        key = pagingItems.itemKey(Note::id),
+        contentType = pagingItems.itemContentType { "note" },
+    ) { index ->
+        when (val note: Note? = pagingItems[index]) {
+            null -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            else -> NoteItem(note, onItemClicked, note.id == selectedNoteId)
         }
+        HorizontalDivider()
     }
 }
 
@@ -44,7 +42,7 @@ fun NoteList(
 @Composable
 fun PreviewNoteList() = Surface {
     val lorem = StringBuilder().apply { repeat(100) { append("lorem ipsum ") } }.toString()
-    val longTitleNote = secondNote.copy(title = lorem)
+    val longTitleNote = secondNote.copy(id = thirdNote.id.inc(), title = lorem)
     val testNotes: List<Note> = listOf(firstNote, secondNote, thirdNote, longTitleNote)
     val pagingItems = flowOf(PagingData.from(testNotes)).collectAsLazyPagingItems()
     val onItemClicked: (id: Long) -> Unit = {}

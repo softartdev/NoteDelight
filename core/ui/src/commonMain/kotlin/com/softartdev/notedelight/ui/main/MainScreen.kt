@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterial3Api::class)
-
 package com.softartdev.notedelight.ui.main
 
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,7 +6,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -147,4 +144,18 @@ fun PreviewMainScreen(snackbarHostState: SnackbarHostState = SnackbarHostState()
         mutableStateOf(NoteListResult.Success(pagingFlow, null))
     }
     MainScreen(noteListState, snackbarHostState = snackbarHostState)
+}
+
+@Preview
+@Composable
+fun PreviewMainScreenLoading() {
+    val noteListState = remember { mutableStateOf(NoteListResult.Loading) }
+    MainScreen(noteListState, snackbarHostState = SnackbarHostState())
+}
+
+@Preview
+@Composable
+fun PreviewMainScreenError() {
+    val noteListState = remember { mutableStateOf(NoteListResult.Error()) }
+    MainScreen(noteListState, snackbarHostState = SnackbarHostState())
 }

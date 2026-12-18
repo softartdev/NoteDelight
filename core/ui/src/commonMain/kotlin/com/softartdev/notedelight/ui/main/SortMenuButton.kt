@@ -1,7 +1,9 @@
 package com.softartdev.notedelight.ui.main
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Check
@@ -18,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.softartdev.notedelight.model.NoteSort
 import com.softartdev.notedelight.presentation.main.MainAction
 import com.softartdev.notedelight.presentation.main.NoteListResult
@@ -30,12 +33,12 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SortMenuButton(
+    modifier: Modifier = Modifier,
     noteListResult: NoteListResult,
     onAction: (MainAction) -> Unit,
-    modifier: Modifier = Modifier,
 ) {
-    val successState = noteListResult as? NoteListResult.Success ?: return
-    var expanded by remember { mutableStateOf(false) }
+    val successState: NoteListResult.Success = noteListResult as? NoteListResult.Success ?: return
+    var expanded: Boolean by remember { mutableStateOf(false) }
     Box(modifier = modifier) {
         TooltipIconButton(
             imageVector = Icons.AutoMirrored.Filled.Sort,
@@ -59,21 +62,23 @@ fun SortMenuButton(
 }
 
 @Composable
-internal fun SortMenuItems(
-    currentSort: NoteSort,
-    onSortSelected: (NoteSort) -> Unit,
-) {
+internal fun SortMenuItems(currentSort: NoteSort, onSortSelected: (NoteSort) -> Unit) {
     SortOption.entries.forEach { option ->
-        val selected: Boolean = option.noteSort == currentSort
         DropdownMenuItem(
             modifier = Modifier.testTag(sortOptionTestTag(option.noteSort)),
             text = { Text(text = stringResource(option.labelRes)) },
             onClick = { onSortSelected(option.noteSort) },
-            trailingIcon = if (selected) {
-                { Icon(imageVector = Icons.Default.Check, contentDescription = null) }
-            } else {
-                null
+            leadingIcon = {
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Icon(imageVector = option.fieldIcon, contentDescription = null)
+                    Icon(imageVector = option.orderIcon, contentDescription = null)
+                }
             },
+            trailingIcon = {
+                if (option.noteSort == currentSort) {
+                    Icon(imageVector = Icons.Default.Check, contentDescription = null)
+                }
+            }
         )
     }
 }
